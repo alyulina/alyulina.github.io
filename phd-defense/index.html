@@ -37,7 +37,8 @@
              color: #333; margin-bottom: 0.35em; display: flex; gap: 1em;
              align-items: baseline; }   /* labels line up with the first line of their text, two-line ones included */
   .rows .aside { color: #b9b9b9; }   /* the times after the middle dot, in the same light grey as the labels */
-  .rows .note-date { flex: 0 0 8em; font-size: 1em; }   /* a little wider than the longest label, "Join in person"; always the same size as the text beside it */
+  .rows .note-date { flex: 0 0 10em; font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; }   /* light grey caps, like the section headings on the publications page; a little wider than the longest label, "руководители" */
+  @media only screen and (max-width: 1024px) { .rows .note-date { font-size: 15.75px; } }   /* grows with the text, as on the publications page */
   .rows .note-date.two-line { line-height: 1.1em; }   /* keeps the two-line label from opening a big gap below it */
   .rows .note-link { margin-left: 0.5em; margin-right: 0; }
   .rows .pw { font-size: 0.95em; margin-left: 0.5em; }   /* same gap as the other pills */
