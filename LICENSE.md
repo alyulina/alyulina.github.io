@@ -49,3 +49,4 @@ https://ctan.org/pkg/tex-gyre
 
 This Software was inspired by Jonathan McGlone's website tutorial,
 and some of the code was adapted with permission.
+https://jmcglone.com/guides/github-pages/
