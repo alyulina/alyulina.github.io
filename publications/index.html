@@ -22,7 +22,8 @@ description: Publications and preprints by Anastasia Lyulina at Stanford in theo
 		   circle is centred on the number (measured for Avenir, Helvetica and Arial), then nudged a little down and to the right */
 		.publications ol { --s: 1.2em; }
 		.publications ol.wide { --s: 1.45em; }
-		.publications ol.wide li { padding-left: 0.12em; }
+		.publications ol li { padding-left: 0.2em; }   /* a little more room between a number and its text (the number and its circle stay put) */
+		.publications ol.wide li { padding-left: 0.32em; }
 		.publications li.selected { position: relative; z-index: 0; }   /* (z-index: 0 keeps the circle above the page's white background) */
 		.publications li.selected::before { content: ''; position: absolute; z-index: -1; width: var(--s); height: var(--s); border-radius: 50%; background: #f6ddd2;
 		                                    top: calc(0.686em - var(--s) / 2); left: calc(-0.516em + 0.07em * (var(--d, 1) - 1) - 0.278em * var(--d, 1) - var(--s) / 2); }
@@ -56,7 +57,7 @@ description: Publications and preprints by Anastasia Lyulina at Stanford in theo
 {%- assign most = published.size -%}{%- if unpublished.size > most -%}{%- assign most = unpublished.size -%}{%- endif -%}
 {%- assign digits = most | append: "" | size -%}
 {%- assign wide = false -%}{%- if digits > 1 and selected_papers.size > 0 -%}{%- assign wide = true -%}{%- endif -%}
-{%- assign pad = digits | minus: 1 | times: 0.55 | plus: 1.2 -%}{%- if wide -%}{%- assign pad = pad | plus: 0.12 -%}{%- endif -%}
+{%- assign pad = digits | minus: 1 | times: 0.55 | plus: 1.2 -%}
 {%- assign headings = "Published,Submitted and in preparation" | split: "," -%}
 {%- for heading in headings -%}
 	{%- if forloop.first -%}{%- assign papers = published -%}{%- else -%}{%- assign papers = unpublished -%}{%- endif -%}
@@ -290,11 +291,11 @@ Promise.resolve(PUBLICATIONS)
     // Make room for two- or three-digit numbers, so they don't stick out past the headings; both lists get the same
     // width, so their text lines up (1.2em fits one digit; each extra digit is about 0.55em wide)
     const digits = String(Math.max(pubPapers.length, subPapers.length)).length;
-    // with two-digit numbers, selected papers get the larger circle, and the text moves 0.12em further right to make room for it
+    // with two-digit numbers, selected papers get the larger circle, and the text moves a little further right to make room for it
     const wide = digits > 1 && pubs.some(p => p.selected);
     [pubList, subList].forEach(l => {
       l.classList.toggle('wide', wide);
-      l.style.paddingLeft = (1.2 + 0.55 * (digits - 1) + (wide ? 0.12 : 0)) + 'em';
+      l.style.paddingLeft = (1.2 + 0.55 * (digits - 1)) + 'em';   // (the extra room before the text comes from each item's padding, in the styles above)
     });
   })
   .catch(err => console.error("Error rendering publications:", err));
