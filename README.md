@@ -23,7 +23,7 @@ bundle exec jekyll serve
 
 Add `--drafts` to include drafts. If gems are missing, `JEKYLL_NO_BUNDLER_REQUIRE=true jekyll serve` also works.
 
-## On using Claude
+### On using Claude
 
 Many recent changes were made with [Claude Code](https://claude.com/claude-code), under my review. It works well for a site like this – worth a try if you adapt it.
 
