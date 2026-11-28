@@ -42,9 +42,9 @@ Tsolomitis, licensed under the GUST Font License (a copy is included in
 fonts/GUST-FONT-LICENSE.txt).
 https://ctan.org/pkg/newcomputermodern
 
-This Software incorporates the TeX Gyre Termes font by the GUST e-foundry
-(Bogusław Jackowski and Janusz M. Nowacki), licensed under the GUST Font License
-(a copy is included in fonts/GUST-FONT-LICENSE.txt). Unmodified.
+This Software incorporates the TeX Gyre Termes font by Bogusław Jackowski and
+Janusz M. Nowacki, licensed under the GUST Font License (a copy is included in
+fonts/GUST-FONT-LICENSE.txt). Unmodified.
 https://ctan.org/pkg/tex-gyre
 
 This Software was inspired by Jonathan McGlone's website tutorial,
