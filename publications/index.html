@@ -16,6 +16,20 @@ description: Publications and preprints by Anastasia Lyulina at Stanford in theo
 		@media only screen and (max-width: 1024px) { .publications h2 { font-size: 15.75px; } }   /* (grows with the text, which is larger on tablets and phones) */
 		/* a note under a paper's citation and buttons ("not peer reviewed", "text available upon request"), in the same grey */
 		.pub-status { display: block; color: #b9b9b9; font-size: 0.95em; }   /* (the size of the button text, so it reads with the buttons above it) */
+		/* a selected paper ("selected": true) gets a light clay circle behind its number. Every circle has the same size: 1.2em while
+		   all numbers are under 10, 1.45em once a list reaches 10 (the list then gets the class "wide", and the text moves a little to
+		   the right, so the circle around a single digit doesn't touch it). --d is the number of digits in the paper's number; the
+		   circle is centred on the number (measured for Avenir, Helvetica and Arial), then nudged a little down and to the right */
+		.publications ol { --s: 1.2em; }
+		.publications ol.wide { --s: 1.45em; }
+		.publications ol.wide li { padding-left: 0.12em; }
+		.publications li.selected { position: relative; z-index: 0; }   /* (z-index: 0 keeps the circle above the page's white background) */
+		.publications li.selected::before { content: ''; position: absolute; z-index: -1; width: var(--s); height: var(--s); border-radius: 50%; background: #f6ddd2;
+		                                    top: calc(0.686em - var(--s) / 2); left: calc(-0.516em + 0.07em * (var(--d, 1) - 1) - 0.278em * var(--d, 1) - var(--s) / 2); }
+		/* the footnotes: their marks (* and a small clay dot) are centred over each other, so the two lines of text start together */
+		.publications .footnote.first { margin-bottom: 0.3em; }   /* (closer to the second footnote) */
+		.fn-mark { display: inline-block; width: 0.7em; margin-right: 0.25em; text-align: center; }
+		.fn-dot { display: inline-block; width: 0.55em; height: 0.55em; border-radius: 50%; background: #efc6b5; vertical-align: 0.08em; }   /* (a step darker than the circles, since it is much smaller) */
 	</style>
 
 <div id="publishedSection" style="display:none">
@@ -37,18 +51,25 @@ description: Publications and preprints by Anastasia Lyulina at Stanford in theo
 {%- assign submitted = site.data.publications | where: "status", "submitted" -%}
 {%- assign preparing = site.data.publications | where: "status", "preparation" -%}
 {%- assign unpublished = submitted | concat: preparing -%}
+{%- comment -%} the same list widths and selected-paper circles as the script below (selected_papers is also used by the footnotes) {%- endcomment -%}
+{%- assign selected_papers = site.data.publications | where_exp: "p", "p.selected == true" -%}
+{%- assign most = published.size -%}{%- if unpublished.size > most -%}{%- assign most = unpublished.size -%}{%- endif -%}
+{%- assign digits = most | append: "" | size -%}
+{%- assign wide = false -%}{%- if digits > 1 and selected_papers.size > 0 -%}{%- assign wide = true -%}{%- endif -%}
+{%- assign pad = digits | minus: 1 | times: 0.55 | plus: 1.2 -%}{%- if wide -%}{%- assign pad = pad | plus: 0.12 -%}{%- endif -%}
 {%- assign headings = "Published,Submitted and in preparation" | split: "," -%}
 {%- for heading in headings -%}
 	{%- if forloop.first -%}{%- assign papers = published -%}{%- else -%}{%- assign papers = unpublished -%}{%- endif -%}
 	{%- if papers.size > 0 %}
 	<h2>{{ heading }}</h2>
-	<ol reversed style="padding-left:1.2em; margin-bottom: 1.2em; margin-top: 1.2em;">
+	<ol reversed{% if wide %} class="wide"{% endif %} style="padding-left:{{ pad }}em; margin-bottom: 1.2em; margin-top: 1.2em;">
 	{%- for p in papers %}
+		{%- assign n = papers.size | minus: forloop.index0 -%}
 		{%- assign authors_html = p.authors | replace: "**", "@@" | replace: "*", "<sup>*</sup>" | replace: "@@", "<sup>**</sup>" -%}
 		{%- if site.publication_name != "" and site.publication_name -%}{%- assign authors_html = authors_html | replace: site.publication_name, bold_name -%}{%- endif -%}
 		{%- assign journal_lower = p.journal | downcase -%}
 		{%- assign is_preprint = false -%}{%- if p.status == "published" -%}{%- if journal_lower == "biorxiv" or journal_lower == "arxiv" -%}{%- assign is_preprint = true -%}{%- endif -%}{%- endif %}
-		<li><p>{{ authors_html }}. <em>{{ p.title }}</em>{% if p.journal != "" and p.journal %}. <span class="pub-journal">{{ p.journal }}</span>{% if p.volume != "" and p.volume %} {{ p.volume }}{% endif %}{% if p.pages != "" and p.pages %}, {{ p.pages }}{% endif %}{% endif %}{% if p.year != "" and p.year %} ({{ p.year }}).{% else %}.{% endif %}<span class="nl-gap"></span> <span class="notes-group">
+		<li{% if p.selected %} class="selected" style="--d: {{ n | append: '' | size }}"{% endif %}><p>{{ authors_html }}. <em>{{ p.title }}</em>{% if p.journal != "" and p.journal %}. <span class="pub-journal">{{ p.journal }}</span>{% if p.volume != "" and p.volume %} {{ p.volume }}{% endif %}{% if p.pages != "" and p.pages %}, {{ p.pages }}{% endif %}{% endif %}{% if p.year != "" and p.year %} ({{ p.year }}).{% else %}.{% endif %}<span class="nl-gap"></span> <span class="notes-group">
 			{%- if p.paper != "" and p.paper %}<a class="note-link" href="{{ p.paper }}" target="_blank">paper</a>{% endif -%}
 			{%- if p.code != "" and p.code %}<a class="note-link" href="{{ p.code }}" target="_blank">code</a>{% endif -%}
 			{%- if p.cover != "" and p.cover %}<a class="note-link" href="{{ p.cover }}" target="_blank">cover</a>{% endif -%}
@@ -67,7 +88,10 @@ description: Publications and preprints by Anastasia Lyulina at Stanford in theo
 <p style="font-family:'Site Serif', 'Times New Roman', Times, serif; "><em>See citations for publications <a href="https://scholar.google.com/citations?hl=en&user=wSbesjsAAAAJ" target="_blank">here</a>.</em></p>
 -->
 <hr style="width:25%" align="left">
-<p class="footnote"><sup>*</sup> These authors contributed equally.</p>
+<p class="footnote{% if selected_papers.size > 0 %} first{% endif %}"><span class="fn-mark"><sup>*</sup></span>These authors contributed equally.</p>
+{%- if selected_papers.size > 0 %}
+<p class="footnote"><span class="fn-mark"><span class="fn-dot"></span></span>Selected publications.</p>   <!-- only when a paper is selected -->
+{%- endif %}
 
 <!--Thank you Claude for this bit below-->
 <script>
@@ -247,9 +271,14 @@ Promise.resolve(PUBLICATIONS)
     const subPapers = pubs.filter(p => p.status === 'submitted').concat(pubs.filter(p => p.status === 'preparation'));
 
     [[pubPapers, pubList, 'publishedSection'], [subPapers, subList, 'submittedSection']].forEach(([papers, list, section]) => {
-      papers.forEach(p => {
+      papers.forEach((p, i) => {
         const li = document.createElement('li');
         li.innerHTML = renderEntry(p);
+        // a selected paper gets a circle behind its number; the circle is centred using the number of digits (the lists count down)
+        if (p.selected) {
+          li.classList.add('selected');
+          li.style.setProperty('--d', String(papers.length - i).length);
+        }
         list.appendChild(li);
       });
       if (papers.length) document.getElementById(section).style.display = '';
@@ -261,7 +290,12 @@ Promise.resolve(PUBLICATIONS)
     // Make room for two- or three-digit numbers, so they don't stick out past the headings; both lists get the same
     // width, so their text lines up (1.2em fits one digit; each extra digit is about 0.55em wide)
     const digits = String(Math.max(pubPapers.length, subPapers.length)).length;
-    [pubList, subList].forEach(l => l.style.paddingLeft = (1.2 + 0.55 * (digits - 1)) + 'em');
+    // with two-digit numbers, selected papers get the larger circle, and the text moves 0.12em further right to make room for it
+    const wide = digits > 1 && pubs.some(p => p.selected);
+    [pubList, subList].forEach(l => {
+      l.classList.toggle('wide', wide);
+      l.style.paddingLeft = (1.2 + 0.55 * (digits - 1) + (wide ? 0.12 : 0)) + 'em';
+    });
   })
   .catch(err => console.error("Error rendering publications:", err));
 </script>
