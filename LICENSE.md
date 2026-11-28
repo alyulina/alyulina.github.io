@@ -27,7 +27,8 @@ licensed under CC BY 3.0. Modified from the original.
 https://creativecommons.org/licenses/by/3.0/
 
 This Software incorporates an icon from Google Icons, licensed under
-the Apache License 2.0.
+the Apache License 2.0 (a copy is included in mathjax/LICENSE). Modified from
+the original.
 http://www.apache.org/licenses/LICENSE-2.0
 
 This Software incorporates MathJax by The MathJax Consortium, licensed under
