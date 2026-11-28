@@ -35,8 +35,10 @@ the Apache License 2.0 (a copy is included in mathjax/LICENSE).
 http://www.apache.org/licenses/LICENSE-2.0
 
 This Software incorporates the MathJax New Computer Modern font by The MathJax
-Consortium, licensed under the Apache License 2.0. It is based on the New Computer
-Modern fonts by Antonis Tsolomitis, licensed under the GUST Font License.
+Consortium, licensed under the Apache License 2.0 (a copy is included in
+mathjax/LICENSE). It is based on the New Computer Modern fonts by Antonis
+Tsolomitis, licensed under the GUST Font License (a copy is included in
+fonts/GUST-FONT-LICENSE.txt).
 https://ctan.org/pkg/newcomputermodern
 
 This Software incorporates the TeX Gyre Termes font by the GUST e-foundry
