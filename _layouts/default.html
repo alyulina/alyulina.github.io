@@ -7,6 +7,7 @@
 		<link rel="stylesheet" type="text/css" href="/css/main.css?v=19">
 		<link rel="icon" href="/img/bacteria.ico">
 		<link rel="alternate" type="application/atom+xml" title="Anastasia Lyulina · Notes" href="/feed.xml">   <!-- the notes feed, for feed readers; not shown on the page -->
+		{% if page.unlisted %}<meta name="robots" content="noindex">{% endif %}   <!-- unlisted notes stay out of search results -->
 		<script>try { if (localStorage.getItem('cursor') === 'bacteria') document.documentElement.classList.add('bacteria-cursor'); } catch (e) {}</script>
 		<noscript><style>nav ul li.cursor-switch { display: none !important; }</style></noscript>   <!-- the bacterium switch needs JavaScript -->
 		<script>
