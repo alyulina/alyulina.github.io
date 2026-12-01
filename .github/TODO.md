@@ -1,38 +1,33 @@
-PhD defense page (`phd-defense/`), before sending invitations:
+PhD defense page (`phd-defense/`):
 
-The page is locked: its text lives in `_drafts/phd-defense/content.html`, which is never committed (`_drafts/` is in `.gitignore`). After every edit there, run `python3 _scripts/encrypt_phd-defense.py` (it asks for the page password) and commit `phd-defense/index.html`.
+Edit the text in `_drafts/phd-defense/content.html` (an English and a Russian part, each with a calendar block), then run `python3 _scripts/encrypt_phd-defense.py` and commit `phd-defense/index.html`.
 
-The page is in English and Russian: the draft has an English part and a Russian part, and a calendar block for each. Every change of date, time, room or Zoom details goes in both.
+Before sending invitations:
 
-- [ ] Fill in the placeholders in `_drafts/phd-defense/content.html`, in both parts and both calendar blocks: intro, thesis title, abstract and chapters, date, time, room, the chair's name, and the Zoom link and passcode (link in `href`, passcode in `data-pw`); then relock. Check the St Petersburg time against the date (it is 11 hours ahead of Stanford in winter, 10 in summer). Check "add to calendar" on an iPhone and an Android phone.
-- [ ] Russian part: think about how to talk about the science in Russian (the thesis title and the scientific terms).
-- [ ] Remove the draft highlights: delete the two `.ph` rules at the top of `phd-defense/index.html`.
-- [x] Move the folder to `/phd-defense/` at the top level, so the emailed link never changes.
+- [ ] Fill in the placeholders in both parts and both calendar blocks: intro, thesis title, abstract and chapters, date, time, room, chair, Zoom link and passcode.
+- [ ] Check the St Petersburg time (11 hours ahead of Stanford in winter, 10 in summer) and "add to calendar" on an iPhone and an Android phone.
+- [ ] Translate the title, abstract and chapters into Russian and decide on the scientific terms.
+- [ ] Delete the two `.ph` rules at the top of `phd-defense/index.html` (the draft highlights).
 
 After the defense:
 
-- [ ] Make the page public again: put the text from `_drafts/phd-defense/content.html` back into `phd-defense/index.html` and remove the lock (the unlock lines, the `LOCKED` block and its code). `_scripts/encrypt_phd-defense.py` can then be deleted.
-- [ ] When the thesis is published: replace "full text to follow" with a link to it.
-- [ ] Maybe also add a PDF of the introduction next to the page (for example `phd-defense/introduction.pdf`), linked from the same row.
+- [ ] Make the page public: put the text back into `phd-defense/index.html`, remove the lock, and delete `_scripts/encrypt_phd-defense.py`.
+- [ ] Once the thesis is published, link to it instead of "full text to follow".
+- [ ] Maybe add a PDF of the introduction, if copyright allows.
 
 Publications page, once there are more papers:
 
-- [ ] Move the submitted and in preparation section above the published one, so it doesn't end up at the bottom of a long list.
-- [x] Maybe highlight a few selected papers.
+- [ ] Put "Submitted and in preparation" above "Published".
 - [ ] Maybe group the papers by year.
-- [ ] Let the section headings stick at the top of the window while their section scrolls by, and make them clickable, to jump to the other section.
 - [ ] Maybe a filter by topic.
 
 Research page, when the postdoc starts:
 
-- [ ] Rewrite the Research page text around the postdoc focus.
+- [ ] Rewrite the text around the postdoc.
 - [ ] Add one figure per section.
 
-Code improvement and other ideas for when I have nothing else to do:
+Other ideas:
 
-- [x] Extract `<nav>` into `_includes/nav.html` and use Liquid `page.url` for active link highlighting, replacing the per-page `id`-based approach.
-- [x] Author collapse edge case: co-second and other middle `*` markers — the marked author is shown correctly with their `*` in the collapsed view, but co-authors sharing that mark are not shown. This is acceptable behavior; the `*` footnote still signals equal contribution. _No action needed unless this becomes confusing in practice._
-- [x] Clean up CSS. The spacing feels off in a few places.
-- [ ] If the menu grows (e.g. a teaching or art page), consider a "More" item on phones that opens a short list with the rest of the pages.
-- [ ] Add a teaching and mentoring section (or page) if applying for teaching-focused positions; until then, teaching is covered in the CV.
-- [ ] Think if I want to add a separate page for misc stuff, e.g. CA backpacking notes and routes, or art that I make, including ceramics. I feel like I should not have that on my professional page, but realistically I will also not make another page for that; so it is either here or nowhere.
+- [ ] A teaching and mentoring section or page, if applying for teaching positions.
+- [ ] A page for other things (backpacking routes, ceramics): either here or nowhere.
+- [ ] If the menu grows, a "More" item on phones.
