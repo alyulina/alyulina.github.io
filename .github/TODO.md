@@ -18,9 +18,10 @@ After the defense:
 Publications page, once there are more papers:
 
 - [ ] Move the submitted and in preparation section above the published one, so it doesn't end up at the bottom of a long list.
-- [ ] Maybe highlight a few selected papers.
+- [x] Maybe highlight a few selected papers.
 - [ ] Maybe group the papers by year.
 - [ ] Let the section headings stick at the top of the window while their section scrolls by, and make them clickable, to jump to the other section.
+- [ ] Maybe a filter by topic.
 
 Research page, when the postdoc starts:
 
@@ -31,7 +32,6 @@ Code improvement and other ideas for when I have nothing else to do:
 
 - [x] Extract `<nav>` into `_includes/nav.html` and use Liquid `page.url` for active link highlighting, replacing the per-page `id`-based approach.
 - [x] Author collapse edge case: co-second and other middle `*` markers — the marked author is shown correctly with their `*` in the collapsed view, but co-authors sharing that mark are not shown. This is acceptable behavior; the `*` footnote still signals equal contribution. _No action needed unless this becomes confusing in practice._
-- [ ] Auto-generate notes index: if the notes section grows, consider moving notes to `_posts/` as HTML files with proper front matter (`title`, `date`), which would allow `notes/index.html` to loop over `site.posts` automatically instead of manually adding links. _Low priority while notes are infrequent._
 - [x] Clean up CSS. The spacing feels off in a few places.
 - [ ] If the menu grows (e.g. a teaching or art page), consider a "More" item on phones that opens a short list with the rest of the pages.
 - [ ] Add a teaching and mentoring section (or page) if applying for teaching-focused positions; until then, teaching is covered in the CV.
