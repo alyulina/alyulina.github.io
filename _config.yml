@@ -10,7 +10,7 @@ plugins:
   - jekyll-seo-tag
 
 title: Anastasia Lyulina
-description: Personal academic website of Anastasia Lyulina, graduate student in Biology at Stanford University.
+description: Anastasia Lyulina, a Biology PhD student at Stanford, works on population genetics, evolutionary dynamics, and somatic evolution.
 url: https://alyulina.github.io
 
 author:
@@ -19,6 +19,9 @@ author:
 # Your name exactly as it appears in the author lists in _data/publications.json;
 # it is shown in bold on the publications page.
 publication_name: Lyulina AS
+
+# Your CV, linked from the menu.
+cv: /assets/lyulina_cv.pdf
 
 # Search engine ownership verification, added to every page by jekyll-seo-tag.
 webmaster_verifications:
