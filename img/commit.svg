@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 68" fill="none" stroke="#b9b9b9" stroke-width="2.4" stroke-linecap="round">
-  <!-- git commit icon, same size and layout as the old commit.png, in the grey of the commit text next to it, with lines a little thicker than its strokes so they look as dark (thinner lines look fainter) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12.5 0 43 68" fill="none" stroke="#b9b9b9" stroke-width="3.2" stroke-linecap="round">
+  <!-- git commit icon, used as a mask for the commit link on the contact page (the link's colour fills it); lines about as heavy as the letters next to it, short arms, cropped to its width so it sits close to the text -->
   <circle cx="34" cy="34" r="11.5"/>
-  <path d="M9.5 34H22.5M45.5 34H58.5"/>
+  <path d="M14.5 34H22.5M45.5 34H53.5"/>
 </svg>
