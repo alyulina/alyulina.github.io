@@ -67,7 +67,7 @@ hr { border: none; height: 1px; color: #333; background-color: #333; }
 .github-link a { color: #b9b9b9; font-size: 0.95em; font-family: 'Courier New', Courier, monospace; }
 .github-link a:hover { color: #d97757; font-size: 0.95em; font-family: 'Courier New', Courier, monospace; }
 .github-link span { cursor: var(--cursor-link) !important; }
-.github-link .commit-icon { display: inline-block; width: 0.887em; height: 1.403em; vertical-align: -0.383em; margin-right: 0.351em; background-color: currentColor;   /* the commit icon, in the link's colour, so it turns clay with the hash on hover; centred on the digits, which most hashes are made of */
+.github-link .commit-icon { display: inline-block; width: 0.970em; height: 1.403em; vertical-align: -0.383em; margin-right: 0.351em; background-color: currentColor;   /* the commit icon, in the link's colour, so it turns clay with the hash on hover; centred on the digits, which most hashes are made of */
   -webkit-mask: url('/img/commit.svg') center / contain no-repeat; mask: url('/img/commit.svg') center / contain no-repeat; }
 
 .figure-container { display: flex; flex-direction: column; align-items: center; gap: 1em; margin-bottom: 1.4em; text-align: left; }
