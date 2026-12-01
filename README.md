@@ -38,6 +38,7 @@ You are welcome to use this as a template for your own site as per [`LICENSE.md`
   - `_data/publications.json` — replace with your publications.
   - `notes/` — please do not include my notes without proper acknowledgments. This also applies to the files they use, such as figures and notebooks.
   - `phd-defense/` — my PhD defense page; delete it.
+  - `.github/ADAPTATIONS.md` — the list of sites that have adapted this code; delete it.
   - `assets/lyulina_cv.pdf` — replace with your own.
   - `contact/index.html` — replace the contact details and the link to this repository at the bottom.
 
@@ -48,4 +49,4 @@ You are welcome to use this as a template for your own site as per [`LICENSE.md`
 - Provide **attribution**. I would appreciate a note on your website, e.g.
   >Adapted from Anastasia Lyulina
 
-If you do use this as a template, I would love to know — feel free to drop me a line!
+If you do use this as a template, I would love to know — feel free to drop me a line! See [some examples](.github/ADAPTATIONS.md) of how others have adapted it.
