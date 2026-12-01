@@ -22,8 +22,8 @@ copies or substantial portions of the Software.
 
 Third-party notices
 
-This Software incorporates an icon created by Son Aji Nur from The Noun Project,
-licensed under CC BY 3.0. Modified from the original.
+This Software incorporates a bacteria icon created by Son Aji Nur from The Noun Project
+(https://thenounproject.com/icon/bacteria-3505769/), licensed under CC BY 3.0. Modified from the original.
 https://creativecommons.org/licenses/by/3.0/
 
 This Software incorporates an icon from Google Icons, licensed under
