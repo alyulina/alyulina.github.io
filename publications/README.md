@@ -21,6 +21,7 @@ All papers are stored in `_data/publications.json`. To add a new paper, simply a
 | `commentary` | Commentary or editorial link. Leave empty if unavailable. |
 | `news` | News article link. Leave empty if unavailable. |
 | `note` | Link to an accompanying note on this site (e.g. `"/notes/2025-02-05-heterozygosity"`). Leave empty if there is none. |
+| `remark` | Optional. The note under the paper. Leave it out for the automatic one (*not peer reviewed* for a preprint, *text available upon request* for a submitted paper), set it to `""` for none, or write your own (e.g. `"accepted at Genetics"`). |
 
 ## How papers are displayed
 

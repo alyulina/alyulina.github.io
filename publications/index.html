@@ -77,7 +77,7 @@ description: Publications and preprints by Anastasia Lyulina at Stanford in theo
 			{%- if p.commentary != "" and p.commentary %}<a class="note-link" href="{{ p.commentary }}" target="_blank">commentary</a>{% endif -%}
 			{%- if p.news != "" and p.news %}<a class="note-link" href="{{ p.news }}" target="_blank">news</a>{% endif -%}
 			{%- if p.note != "" and p.note %}<a class="note-link" href="{{ p.note }}">note</a>{% endif -%}
-		</span>{% if is_preprint %}<span class="pub-status">not peer reviewed</span>{% elsif p.status == "submitted" %}<span class="pub-status">text available upon request</span>{% endif %}</p></li>
+		</span>{%- if p.remark == nil -%}{%- if is_preprint -%}{%- assign status = "not peer reviewed" -%}{%- elsif p.status == "submitted" -%}{%- assign status = "text available upon request" -%}{%- else -%}{%- assign status = "" -%}{%- endif -%}{%- else -%}{%- assign status = p.remark -%}{%- endif -%}{% if status != "" %}<span class="pub-status">{{ status }}</span>{% endif %}</p></li>
 	{%- endfor %}
 	</ol>
 	<br>
@@ -225,9 +225,9 @@ function renderEntry(p) {
   }
   const notes = renderNotes(p, toggleBtn, abstractBtn);
   // a preprint (listed with the published papers) is marked as not peer reviewed; a submitted paper (not public, so it has
-  // no link) says that the text is available upon request
+  // no link) says that the text is available upon request. A remark replaces this: "" for none, or the text to show
   const isPreprint = p.status === 'published' && /^(biorxiv|arxiv)$/i.test(p.journal);
-  const status = isPreprint ? 'not peer reviewed' : (p.status === 'submitted' ? 'text available upon request' : '');
+  const status = p.remark !== undefined ? p.remark : (isPreprint ? 'not peer reviewed' : (p.status === 'submitted' ? 'text available upon request' : ''));
   return `<p>${authorsHtml}. <em>${p.title}</em>${journalPart}${yearPart}`
        + (notes ? `<span class="nl-gap"></span> <span class="notes-group">${notes}</span>` : '')
        + (status ? `<span class="pub-status">${status}</span>` : '') + `</p>`
