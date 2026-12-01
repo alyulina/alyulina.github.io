@@ -1,6 +1,6 @@
 PhD defense page (`phd-defense/`), before sending invitations:
 
-The page is locked: its text lives in `_drafts/phd-defense/content.html`, which is never committed (`_drafts/` is in `.gitignore`). After every edit there, run `python3 _scripts/lock_defense.py` (it asks for the page password) and commit `phd-defense/index.html`.
+The page is locked: its text lives in `_drafts/phd-defense/content.html`, which is never committed (`_drafts/` is in `.gitignore`). After every edit there, run `python3 _scripts/encrypt_phd-defense.py` (it asks for the page password) and commit `phd-defense/index.html`.
 
 The page is in English and Russian: the draft has an English part and a Russian part, and a calendar block for each. Every change of date, time, room or Zoom details goes in both.
 
@@ -11,7 +11,7 @@ The page is in English and Russian: the draft has an English part and a Russian 
 
 After the defense:
 
-- [ ] Make the page public again: put the text from `_drafts/phd-defense/content.html` back into `phd-defense/index.html` and remove the lock (the unlock lines, the `LOCKED` block and its code). `_scripts/lock_defense.py` can then be deleted.
+- [ ] Make the page public again: put the text from `_drafts/phd-defense/content.html` back into `phd-defense/index.html` and remove the lock (the unlock lines, the `LOCKED` block and its code). `_scripts/encrypt_phd-defense.py` can then be deleted.
 - [ ] When the thesis is published: replace "full text to follow" with a link to it.
 - [ ] Maybe also add a PDF of the introduction next to the page (for example `phd-defense/introduction.pdf`), linked from the same row.
 

@@ -5,7 +5,7 @@ The readable text lives in _drafts/phd-defense/content.html, which is never comm
 This script packs it, encrypts it with the password, and writes the result into phd-defense/index.html as the
 LOCKED string. Only that scrambled string is ever committed; the page unscrambles it in the visitor's browser.
 
-    python3 _scripts/lock_defense.py            # asks for the password (twice)
+    python3 _scripts/encrypt_phd-defense.py     # asks for the password (twice)
 
 Run it again after every edit to content.html, and commit phd-defense/index.html. Changing the password is the
 same: run it with the new one. (Old versions of the page stay in git history, unlockable with the old password.)
