@@ -2,11 +2,11 @@
 
 Notes live in the `notes/` folder as standalone files. A new note only appears on the Notes page once you add a link to it in `notes/index.html`.
 
-## Step 0: draft in `_drafts/`
+## Step 1: draft in `_drafts/`
 
-Write and revise the note in `_drafts/`, which stays private. To preview a draft, run `bundle exec jekyll serve --drafts` and open `localhost:4000/notes/YYYY/MM/DD/name`. When it is ready, move it to `notes/` and continue below.
+Write and revise the note in `_drafts/`, which stays private. To preview a draft, run `bundle exec jekyll serve --drafts` and open `localhost:4000/notes/YYYY/MM/DD/name`, with the date and name from the draft's file name. When it is ready, move it to `notes/` and continue below.
 
-## Step 1: create the note file
+## Step 2: create the note file
 
 Name the file `YYYY-MM-DD-name.html`, with the date it is published, for example `2025-02-05-heterozygosity.html`. Start it with:
 
@@ -17,7 +17,7 @@ title: On something
 ---
 ```
 
-`title` is the note's name, shown in the browser tab and in link previews.
+`title` shows in the browser tab and in link previews.
 
 Write the note inside `<div class="notes">`, starting with its title and date:
 
@@ -25,11 +25,14 @@ Write the note inside `<div class="notes">`, starting with its title and date:
 <div class="notes">
   <h2 style="font-size:1.9em;">On something</h2>
   <p style="font-size:0.95em;">Month D, YYYY</p>
+  <br>
+  ...
+</div>
 ```
 
 Copy an existing note to start, since they all have the same structure.
 
-## Step 2: add it to the Notes page
+## Step 3: add it to the Notes page
 
 In `notes/index.html`, add a line for the note inside the `<div class="notes">` block, at the top, so the newest note comes first:
 
@@ -70,11 +73,13 @@ On phones, long equations then break at `=` or `≈` on their own.
 <h2>Section title</h2>
 ```
 
-**Footnotes.** Mark each one in the text with `<sup>n</sup>`, and put the footnotes at the end of the note:
+**Footnotes.** Mark each one in the text with a link to its footnote, and put the footnotes at the end of the note, each linking back:
 
 ```html
+...in the text<sup id="fnref1"><a href="#fn1">1</a></sup>.
+
 <hr style="width:25%" align="left">
-<p class="footnote"><sup>n</sup> Footnote text here.</p>
+<p class="footnote" id="fn1"><sup><a href="#fnref1">1</a></sup> Footnote text here.</p>
 ```
 
 **Acknowledgments.** Put them just above the footnotes:

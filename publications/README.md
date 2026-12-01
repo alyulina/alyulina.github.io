@@ -1,6 +1,6 @@
 # Adding a paper to the publications page
 
-All papers are stored in `_data/publications.json`. To add a new paper, simply add a new entry.
+The bibliography is `_data/publications.json`. To add a paper, add a new entry.
 
 ## Fields
 
@@ -16,22 +16,22 @@ All papers are stored in `_data/publications.json`. To add a new paper, simply a
 | `selected` | `true` to highlight the paper as a selected publication (a light clay circle behind its number), `false` otherwise. Leaving it out is the same as `false`. |
 | `paper` | Journal or preprint link. Leave empty if unavailable. |
 | `code` | Code repository link. Leave empty if unavailable. |
-| `thread` | Social media thread link. Leave empty if unavailable. Currently not displayed (commented out in `publications/index.html`). |
+| `thread` | Social media thread link. Not shown on the page for now. |
 | `cover` | Journal cover link. Leave empty if unavailable. |
 | `commentary` | Commentary or editorial link. Leave empty if unavailable. |
 | `news` | News article link. Leave empty if unavailable. |
 | `note` | Link to an accompanying note on this site (e.g. `"/notes/2025-02-05-heterozygosity"`). Leave empty if there is none. |
-| `remark` | Optional. The note under the paper. Leave it out for the automatic one (*not peer reviewed* for a preprint, *text available upon request* for a submitted paper), set it to `""` for none, or write your own (e.g. `"accepted at Genetics"`). |
+| `abstract` | Optional. Adds an *abstract* button that shows this text. |
+| `remark` | Optional. The note under the paper. Leave it out for the automatic one (*not peer reviewed* for a preprint, *text available upon request* for a submitted paper without a preprint), set it to `""` for none, or write your own (e.g. `"accepted at Genetics"`). |
 
 ## How papers are displayed
 
 - Papers are split by `status` into **Published**, newest first, and **Submitted and in preparation**, with submitted papers first and each group in file order.
 - Each section is numbered in reverse and is hidden if empty.
-- Preprints get a note, *not peer reviewed*, and submitted papers (not preprinted) get *text available upon request*.
-- A selected paper (`"selected": true`) gets a light clay circle behind its number, in either section. All circles have the same size: a smaller one while every number is under 10, a larger one once a section reaches 10 papers (the text of every paper then moves a little to the right, to make room for it).
-- The "These authors contributed equally" footnote sits at the end of the page. When at least one paper is selected, a second footnote under it explains the circle ("Selected publications").
+- Your name (`publication_name` in `_config.yml`, here `Lyulina AS`) is bolded automatically.
 - Author lists longer than 12 are collapsed automatically, with an "all authors" toggle button.
-- `Lyulina AS` is always bolded automatically — no need to add `<strong>` tags manually. Name can be changed via `publication_name` in `_config.yml`.
+- A selected paper (`"selected": true`) gets a light clay circle behind its number, in either section.
+- Footnotes at the end of the page explain the co-author and selected paper notation.
 
 ## Quick reference
 
