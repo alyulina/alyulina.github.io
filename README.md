@@ -27,9 +27,9 @@ Add `--drafts` to include drafts. If gems are missing, `JEKYLL_NO_BUNDLER_REQUIR
 
 Many recent changes were made with [Claude Code](https://claude.com/claude-code), under my review. It works well for a site like this – worth a try if you adapt it.
 
-## If you are forking this
+## Using this code for your own website
 
-You are welcome to use this as a template for your own site as per [`LICENSE.md`](LICENSE.md). A few things to take care of:
+You are welcome to use it as a template, as per [`LICENSE.md`](LICENSE.md). A few things to take care of:
 
 - **Replace my personal information** by editing:
   - `_config.yml` — update the `name`, `description`, `url`, `social` links and `publication_name` (your name as it appears in author lists, e.g. `Smith J`). Most other pages read your name and address from here.
