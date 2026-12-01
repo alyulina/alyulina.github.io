@@ -6,7 +6,7 @@ This repository contains the source code for my personal academic website. It is
 
 **Updates**. Edit the list next to the photo in `index.html`; newest first, three to five items.
 
-**Notes**. Notes are standalone files in the `notes/` folder, named `YYYY-MM-DD-note.html`. They must also be manually linked from `notes/index.html`. Drafts go in `_drafts/`, which is never committed. See [`notes/README.md`](notes/README.md) for detailed instructions.
+**Notes**. Notes are standalone files in the `notes/` folder, named `YYYY-MM-DD-name.html`. They must also be manually linked from `notes/index.html`. See [`notes/README.md`](notes/README.md) for detailed instructions.
 
 **CV**. Replace `assets/lyulina_cv.pdf` with an updated file.
 
@@ -21,7 +21,7 @@ bundle install   # first time only
 bundle exec jekyll serve
 ```
 
-Add `--drafts` to include drafts. If gems are missing, `JEKYLL_NO_BUNDLER_REQUIRE=true jekyll serve` also works.
+If the command fails with an error about missing gems, try `JEKYLL_NO_BUNDLER_REQUIRE=true jekyll serve` instead.
 
 ### On using Claude
 
