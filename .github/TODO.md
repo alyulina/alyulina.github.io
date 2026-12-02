@@ -1,6 +1,6 @@
 PhD defense page (`phd-defense/`):
 
-Edit the text in `_drafts/phd-defense/content.html` (an English and a Russian part, each with a calendar block), then run `python3 _scripts/encrypt_phd-defense.py` and commit `phd-defense/index.html`.
+Edit the text in `_drafts/phd-defense/content.html` (an English and a Russian part, each with a calendar block), then run `python3 _scripts/encrypt_phd-defense.py` and commit `phd-defense/index.html`. The opening paragraph (both languages) is not locked: it is in `phd-defense/index.html` itself.
 
 Before sending invitations:
 
