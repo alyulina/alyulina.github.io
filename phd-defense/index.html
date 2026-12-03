@@ -59,7 +59,6 @@
   @media (hover: none) { .replay { padding-bottom: 96px; } }   /* phones: clear room under the button, above Safari's toolbar */
   .replay #replay, .replay.resting #skip { display: none; }   /* "skip" while it plays, "replay" once the beads have landed */
   .replay.resting #replay { display: inline; }
-  .beads-wrap.playing { cursor: var(--cursor-link) !important; }   /* while the beads play, a click on them skips to the end */
 
   /* the lock: once the beads land, two lines show instead of the text; the right page password brings the text in */
   .gate { display: none; font-size: 16px; font-family: 'Avenir', 'Avenir Next', 'Helvetica', 'Arial', sans-serif; padding-bottom: 30px; }
@@ -162,7 +161,7 @@
     </noscript>
 
     <!-- threading beads (?seed=2 fixes the arrangement; bump v= whenever beads.html changes, so browsers fetch the new one); the frame is sized and loaded by the script below -->
-    <div class="beads-wrap" role="button" tabindex="-1" aria-label="Skip the animation" data-ru-label="Пропустить анимацию">
+    <div class="beads-wrap">
       <iframe class="beads" scrolling="no" data-src="beads.html?seed=2&amp;bg=transparent&amp;v=16" title="Animation: a thread weaves through colorful beads, which then fall into a row" data-ru-title="Анимация: нить проходит сквозь разноцветные бусины, и они падают в ряд"></iframe>
     </div>
     <p class="replay"><a href="#" role="button" class="note-link" id="skip" data-ru="пропустить">skip</a><a href="#" role="button" class="note-link" id="replay">replay</a></p>
@@ -369,12 +368,19 @@
     const r = d.r || 10, floor = isFinite(d.floorY) ? d.floorY : frameH - 20;
     const under = Math.max(0, Math.round(frameH - floor - 4));   // the frame's empty band under the line, left out of view
     const strip = Math.round(2 * r + 3.2 * r + 10);              // the row, plus room for a hop over a neighbour
+    if (!revealed) {   // the text comes in above the beads: start the box from where it was, so the beads never jump down, only glide up
+      const before = wrap.getBoundingClientRect().top;
+      reveal();
+      const pushed = wrap.getBoundingClientRect().top - before;
+      wrap.style.transition = 'none';
+      wrap.style.marginTop = (parseFloat(getComputedStyle(wrap).marginTop) - pushed) + 'px';
+      wrap.offsetHeight;
+    }
     wrap.style.transition = anim ? `height ${EASE}, margin-top ${EASE}` : '';
     frame.style.transition = anim ? `bottom ${EASE}` : '';
     frame.style.bottom = -under + 'px';
     wrap.style.marginTop = '0px';   // the text takes that space now
     wrap.style.height = strip + 'px';
-    if (!revealed) reveal();
   };
   addEventListener('message', e => {
     // once every bead is down: bring the text in and close the box up around the row, with room above it for
@@ -389,26 +395,17 @@
       replayRow.classList.add('resting', 'shown');
       replayStill = !!e.data.still; setReplayLabel();   // "play" (посмотреть) when motion is reduced and it has not played yet, else "replay" (ещё раз)
     }
-    if (e.data === 'beads:start') {   // "skip" only the first time, while the text is still hidden, and only after a few seconds; nothing during a replay
+    if (e.data === 'beads:start') {   // "skip" only the first time, while the text is still hidden, fading in after a second; nothing during a replay
       if (!revealed) replayRow.classList.remove('resting');   // (on a replay the row keeps its button while it fades out, so "skip" never flashes)
       replayRow.classList.remove('shown');
-      if (!revealed) setTimeout(() => { if (!revealed) replayRow.classList.add('shown'); }, 3000);
+      if (!revealed) setTimeout(() => { if (!revealed) replayRow.classList.add('shown'); }, 1000);
     }
   });
-  const skipNow = () => {   // straight to the beads resting in their row, and the text
+  document.getElementById('skip').onclick = e => {   // straight to the beads resting in their row, and the text
+    e.preventDefault();
     const w = frame.contentWindow;
     if (w.settleNow) w.settleNow();
   };
-  document.getElementById('skip').onclick = e => { e.preventDefault(); skipNow(); };
-  // a click (or tap) on the animation while it plays skips it too, as do Enter and Space once it has the keyboard focus
-  let playing = false;
-  const setPlaying = p => { playing = p; wrap.classList.toggle('playing', p); wrap.tabIndex = p ? 0 : -1; };
-  addEventListener('message', e => {
-    if (e.data === 'beads:start') setPlaying(true);
-    if (e.data && (e.data.type === 'beads:landed' || e.data.type === 'beads:rest')) setPlaying(false);
-  });
-  wrap.addEventListener('click', () => { if (playing) skipNow(); });
-  wrap.addEventListener('keydown', e => { if (playing && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); skipNow(); } });
   let replaying = false;
   addEventListener('message', e => { if (e.data && (e.data.type === 'beads:landed' || e.data.type === 'beads:rest')) replaying = false; });
   document.getElementById('replay').onclick = e => {
