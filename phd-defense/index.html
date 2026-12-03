@@ -54,14 +54,15 @@
   .beads-wrap { position: relative; width: 100vw; left: 50%; margin-left: -50vw; overflow: hidden; height: 0; }
   .beads { position: absolute; left: 0; bottom: 0; width: 100%; border: 0; display: block;
            pointer-events: none; }   /* the animation ignores the mouse, so the page's own cursor shows over it */
-  .replay { margin: 8px 0 0; padding-bottom: 44px; text-align: center; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s .6s; }
+  .replay { margin: 20px 0 0; padding-bottom: 44px; text-align: center; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s .6s; }
   .replay.shown { opacity: 1; visibility: visible; transition: opacity .6s ease; }
   @media (hover: none) { .replay { padding-bottom: 96px; } }   /* phones: clear room under the button, above Safari's toolbar */
   .replay #replay, .replay.resting #skip { display: none; }   /* "skip" while it plays, "replay" once the beads have landed */
   .replay.resting #replay { display: inline; }
 
   /* the lock: once the beads land, two lines show instead of the text; the right page password brings the text in */
-  .gate { display: none; font-size: 16px; font-family: 'Avenir', 'Avenir Next', 'Helvetica', 'Arial', sans-serif; padding-bottom: 30px; }
+  .gate { display: none; font-size: 16px; font-family: 'Avenir', 'Avenir Next', 'Helvetica', 'Arial', sans-serif; padding-bottom: 10px; }
+  .intro:has(~ .gate.shown) .lead { margin-bottom: 24px; }   /* the two lines sit as close under the opening paragraph as the language switch above it */
   .gate.shown { display: block; animation: gate-in .6s ease; }
   /* the language switch: one pill above the text (or the two lines), shown once the beads land */
   .lang-switch { display: none; font-size: 16px; font-family: 'Avenir', 'Avenir Next', 'Helvetica', 'Arial', sans-serif; margin: 0 0 24px; }
